@@ -3,12 +3,6 @@ variable "rg_name" {
   description = "Resource Group name where resources will be deployed"
 }
 
-variable "dns_rg_name" {
-  type        = string
-  description = "Resource Group name where DNS Zone will be deployed"
-  default     = "p-dns-pri"
-}
-
 variable "key_vault_name" {
   type        = string
   description = "Override the name of the Key Vault"
