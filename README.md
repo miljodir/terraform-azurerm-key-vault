@@ -11,9 +11,10 @@ including when `key_vault_name` is set explicitly. Set
 `purge_protection_enabled` to `true` or `false` to override the naming default.
 Azure does not let you disable purge protection once it is enabled.
 
-`soft_delete_retention_days` defaults to 30 days and also sets the purge
+`soft_delete_retention_days` defaults to 90 days and also sets the purge
 protection window. Azure sets retention at vault creation, even when purge
 protection is off. When upgrading an existing deployment, explicitly set
-`soft_delete_retention_days` to the vault's current value (previously 90 days by
-default); otherwise AzureRM can reject the retention change. Review the plan
+`soft_delete_retention_days` to the vault's current value if it differs from
+90 days, including vaults created with the 30-day default in module v1.5.0.
+AzureRM rejects changes to a vault's existing retention. Review the plan
 before applying.
