@@ -54,8 +54,8 @@ run "defaults" {
   }
 
   assert {
-    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 30
-    error_message = "Soft delete retention should default to 30 days."
+    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 90
+    error_message = "Soft delete retention should default to 90 days."
   }
 
   assert {
@@ -176,7 +176,7 @@ run "purge_protection_can_be_disabled" {
 
   variables {
     purge_protection_enabled   = false
-    soft_delete_retention_days = 90
+    soft_delete_retention_days = 30
   }
 
   assert {
@@ -185,8 +185,8 @@ run "purge_protection_can_be_disabled" {
   }
 
   assert {
-    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 90
-    error_message = "An explicit retention period should override the new default."
+    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 30
+    error_message = "An explicit retention period should override the default."
   }
 }
 

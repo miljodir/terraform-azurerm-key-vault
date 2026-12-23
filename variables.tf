@@ -44,7 +44,7 @@ variable "enable_rbac_authorization" {
 
 variable "soft_delete_retention_days" {
   type        = number
-  default     = 30
+  default     = 90
   description = "The soft-delete retention period in days (7 to 90). The same period applies to purge protection when enabled."
 }
 
