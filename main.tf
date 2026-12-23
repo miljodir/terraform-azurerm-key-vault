@@ -19,7 +19,7 @@ resource "azurerm_key_vault" "kv" {
   sku_name                        = var.sku_name
   tenant_id                       = data.azurerm_client_config.current.tenant_id
   rbac_authorization_enabled      = var.enable_rbac_authorization
-  purge_protection_enabled        = var.purge_protection_enabled #tfsec:ignore:azure-keyvault-no-purge
+  purge_protection_enabled        = coalesce(var.purge_protection_enabled, startswith(local.key_vault_name, "p")) #tfsec:ignore:azure-keyvault-no-purge
   soft_delete_retention_days      = var.soft_delete_retention_days
   enabled_for_deployment          = var.enabled_for_deployment
   enabled_for_disk_encryption     = var.enabled_for_disk_encryption

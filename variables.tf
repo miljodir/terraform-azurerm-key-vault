@@ -44,8 +44,8 @@ variable "enable_rbac_authorization" {
 
 variable "soft_delete_retention_days" {
   type        = number
-  default     = 90
-  description = "The number of days that items should be retained for once soft-deleted. This value can be between 7 and 90 days."
+  default     = 30
+  description = "The soft-delete retention period in days (7 to 90). The same period applies to purge protection when enabled."
 }
 
 variable "enabled_for_deployment" {
@@ -74,8 +74,8 @@ variable "public_network_access_enabled" {
 
 variable "purge_protection_enabled" {
   type        = bool
-  default     = false
-  description = "Is Purge Protection enabled for this Key Vault?"
+  default     = null
+  description = "Override purge protection for this Key Vault. When unset, it is enabled for vault names starting with p and disabled otherwise."
 }
 
 variable "enable_private_endpoint" {

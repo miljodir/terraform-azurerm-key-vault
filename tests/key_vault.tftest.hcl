@@ -54,8 +54,13 @@ run "defaults" {
   }
 
   assert {
-    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 90
-    error_message = "Soft delete retention should default to 90 days."
+    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 30
+    error_message = "Soft delete retention should default to 30 days."
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.purge_protection_enabled == true
+    error_message = "A generated vault name starting with p should enable purge protection by default."
   }
 
   assert {
@@ -144,6 +149,58 @@ run "name_override" {
   assert {
     condition     = azurerm_key_vault.kv.name == "kv-custom-name"
     error_message = "key_vault_name should override the generated name."
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.purge_protection_enabled == false
+    error_message = "Purge protection should follow the final vault name, not the resource group prefix."
+  }
+}
+
+run "custom_name_starting_with_p" {
+  command = plan
+
+  variables {
+    rg_name        = "t-test-rg"
+    key_vault_name = "prod-custom-vault"
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.purge_protection_enabled == true
+    error_message = "A custom vault name starting with p should enable purge protection even without a p-prefixed resource group."
+  }
+}
+
+run "purge_protection_can_be_disabled" {
+  command = plan
+
+  variables {
+    purge_protection_enabled   = false
+    soft_delete_retention_days = 90
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.purge_protection_enabled == false
+    error_message = "Explicit false should override the p-prefix default."
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.soft_delete_retention_days == 90
+    error_message = "An explicit retention period should override the new default."
+  }
+}
+
+run "purge_protection_can_be_enabled" {
+  command = plan
+
+  variables {
+    rg_name                  = "t-test-rg"
+    purge_protection_enabled = true
+  }
+
+  assert {
+    condition     = azurerm_key_vault.kv.purge_protection_enabled == true
+    error_message = "Explicit true should enable purge protection without a p-prefixed vault name."
   }
 }
 
